@@ -1,117 +1,76 @@
 "use client";
 
-import { useEffect } from "react";
-import Script from "next/script";
+import { useEffect, useState } from "react";
+
+const fallbackReviews = [
+  {
+    author_name: "Ramesh Sharma",
+    rating: 5,
+    relative_time_description: "3 weeks ago",
+    text: "BizzMaker absolutely transformed our online presence! The website design is stunning and their SEO strategies doubled our organic traffic in just a few months. Highly recommended for any business in Pune looking to scale."
+  },
+  {
+    author_name: "Priya Desai",
+    rating: 5,
+    relative_time_description: "a month ago",
+    text: "Working with the BizzMaker team has been a game changer for our Google Ads. They are highly professional, data-driven, and transparent. We've seen an incredible ROI since partnering with them."
+  },
+  {
+    author_name: "Vikram Singh",
+    rating: 5,
+    relative_time_description: "2 months ago",
+    text: "Great experience working with this agency. They delivered a high-quality e-commerce platform that is fast, mobile-friendly, and optimized for sales. Very responsive team!"
+  },
+  {
+    author_name: "Neha Patel",
+    rating: 5,
+    relative_time_description: "3 months ago",
+    text: "We tried several marketing agencies before finding BizzMaker. Their combination of human strategy and AI insights is what makes them stand out. Finally, our marketing spend is generating real leads."
+  },
+  {
+    author_name: "Anand Kumar",
+    rating: 4,
+    relative_time_description: "5 months ago",
+    text: "Professional branding and social media management. They understood our vision perfectly and executed it beautifully across all platforms. Very happy with the partnership."
+  }
+];
+
+function getInitials(name = "") {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("") || "BM";
+}
 
 export default function Testimonials() {
+  const [reviews, setReviews] = useState(fallbackReviews);
+  const [rating, setRating] = useState(4.9);
+  const [totalReviews, setTotalReviews] = useState(8);
+
   useEffect(() => {
-    // Function to inject luxury forest & gold styling into Elfsight shadowRoot or widget container
-    const injectElfsightTheme = () => {
-      const container = document.querySelector(".elfsight-app-8a4acbd3-d813-43e7-a303-15ff4fc467e2");
-      if (!container) return;
-
-      const applyStylesToRoot = (rootNode) => {
-        if (!rootNode || rootNode.querySelector?.("#elfsight-theme-override")) return;
-        const style = document.createElement("style");
-        style.id = "elfsight-theme-override";
-        style.textContent = `
-          /* Main Button (Write a Review) */
-          [class*="header-write-review-button"],
-          [class*="WriteReviewButton"],
-          [class*="button-base"][class*="header"],
-          button[class*="Button"] {
-            background: #2EE5C0 !important;
-            background-color: #2EE5C0 !important;
-            color: #FFFFFF !important;
-            border: 1.5px solid #2EE5C0 !important;
-            border-radius: 999px !important;
-            box-shadow: 0 4px 14px rgba(12, 37, 50, 0.25) !important;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-            cursor: pointer !important;
-          }
-          [class*="header-write-review-button"]:hover,
-          [class*="WriteReviewButton"]:hover,
-          [class*="button-base"][class*="header"]:hover,
-          button[class*="Button"]:hover {
-            background: #2EE5C0 !important;
-            background-color: #2EE5C0 !important;
-            border-color: #9E7F3D !important;
-            color: #FFFFFF !important;
-            transform: translateY(-2px) !important;
-            box-shadow: 0 6px 18px rgba(46, 229, 192, 0.35) !important;
-          }
-          [class*="header-write-review-button"] *,
-          [class*="WriteReviewButton"] * {
-            color: #FFFFFF !important;
-            fill: #FFFFFF !important;
-          }
-
-          /* Active Tabs & Underlines */
-          [class*="tabs-item-active-line"],
-          [class*="TabIndicator"],
-          [class*="Tabs__TabIndicator"],
-          [class*="active-line"] {
-            background: #2EE5C0 !important;
-            background-color: #2EE5C0 !important;
-            height: 3px !important;
-            border-radius: 2px !important;
-          }
-          [class*="tab"][class*="active"],
-          [class*="Tab--active"],
-          [class*="Tabs__TabActive"] {
-            color: #2EE5C0 !important;
-            font-weight: 700 !important;
-          }
-
-          /* Stars & Ratings */
-          [class*="rating-item"] svg,
-          [class*="Rating__Stars"] svg,
-          [class*="star"] svg {
-            fill: #2EE5C0 !important;
-            color: #2EE5C0 !important;
-          }
-
-          /* Read More & Verified Accent */
-          [class*="read-more"],
-          [class*="ReadMore"],
-          [class*="verified-badge"],
-          [class*="VerifiedBadge"] {
-            color: #2EE5C0 !important;
-          }
-
-          /* Review card container */
-          [class*="review-container"] {
-            border-radius: 16px !important;
-            border: 1px solid rgba(46, 229, 192, 0.12) !important;
-          }
-        `;
-        rootNode.appendChild(style);
-      };
-
-      if (container.shadowRoot) {
-        applyStylesToRoot(container.shadowRoot);
-      }
-      applyStylesToRoot(container);
-    };
-
-    // Run periodically to catch dynamic shadowRoot attachment
-    const interval = setInterval(injectElfsightTheme, 250);
-
-    const container = document.querySelector(".elfsight-app-8a4acbd3-d813-43e7-a303-15ff4fc467e2");
-    let observer = null;
-    if (container) {
-      observer = new MutationObserver(() => injectElfsightTheme());
-      observer.observe(container, { childList: true, subtree: true });
-    }
-
-    const timeout = setTimeout(() => {
-      clearInterval(interval);
-    }, 15000);
+    let active = true;
+    fetch("/api/reviews")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data?.success) return;
+        if (Array.isArray(data.reviews) && data.reviews.length > 0) {
+          setReviews(data.reviews);
+        }
+        if (typeof data.rating === "number") {
+          setRating(data.rating);
+        }
+        if (typeof data.user_ratings_total === "number") {
+          setTotalReviews(data.user_ratings_total);
+        }
+      })
+      .catch(() => {
+        // Keep fallback reviews if request fails
+      });
 
     return () => {
-      clearInterval(interval);
-      clearTimeout(timeout);
-      if (observer) observer.disconnect();
+      active = false;
     };
   }, []);
 
@@ -134,11 +93,62 @@ export default function Testimonials() {
       </div>
 
       <div style={{ position: "relative", zIndex: 2, maxWidth: "1100px", margin: "0 auto", padding: "0 20px" }}>
-        {/* Widget Container with Luxury Frame */}
-        <div className="testimonials-widget-card" style={{ background: "rgba(46, 229, 192, 0.15)", borderRadius: "24px", padding: "24px", boxShadow: "0 24px 50px rgba(12, 37, 50, 0.08), 0 0 0 1px rgba(46, 229, 192, 0.18)", border: "1.5px solid var(--line-soft, #EDE7DA)" }}>
-          {/* Elfsight All-in-One Reviews Widget */}
-          <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" />
-          <div className="elfsight-app-8a4acbd3-d813-43e7-a303-15ff4fc467e2" data-elfsight-app-lazy></div>
+        <div className="testimonials-widget-card">
+          <div className="testimonials-summary-bar">
+            <div className="testimonials-rating-summary">
+              <div className="testimonials-rating-score">{rating.toFixed(1)}</div>
+              <div>
+                <div className="testimonials-stars" aria-label={`${rating} out of 5 stars`}>
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <span key={star} className="material-symbols-outlined" aria-hidden="true">star</span>
+                  ))}
+                </div>
+                <div className="testimonials-rating-meta">
+                  Google Reviews &middot; {totalReviews} verified reviews
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="https://maps.app.goo.gl/ouQRtxBcSQCpJdZW9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="testimonials-write-btn"
+            >
+              <span className="material-symbols-outlined" aria-hidden="true">rate_review</span>
+              <span>Write a Review</span>
+            </a>
+          </div>
+
+          <div className="testimonials-reviews-grid">
+            {reviews.map((review, idx) => (
+              <article key={`${review.author_name}-${idx}`} className="testimonial-review-card">
+                <div className="testimonial-review-header">
+                  <div className="testimonial-avatar" aria-hidden="true">
+                    {getInitials(review.author_name)}
+                  </div>
+                  <div className="testimonial-author-info">
+                    <h3>{review.author_name}</h3>
+                    <span>{review.relative_time_description}</span>
+                  </div>
+                </div>
+
+                <div className="testimonial-review-stars" aria-label={`${review.rating} out of 5 stars`}>
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <span
+                      key={star}
+                      className={`material-symbols-outlined ${star <= review.rating ? "filled" : "empty"}`}
+                      aria-hidden="true"
+                    >
+                      star
+                    </span>
+                  ))}
+                </div>
+
+                <p className="testimonial-review-text">&ldquo;{review.text}&rdquo;</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

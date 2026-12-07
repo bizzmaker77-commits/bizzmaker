@@ -47,7 +47,7 @@ export function Icon({ name, className = "" }) {
 export function Logo() {
   return (
     <a className="logo" href="/" aria-label="BizzMaker home">
-      <Image src="/Logo.png" alt="BizzMaker Logo" width={180} height={101} priority />
+      <Image src="/Bizzmaker.png" alt="BizzMaker Logo" width={180} height={60} priority />
     </a>
   );
 }

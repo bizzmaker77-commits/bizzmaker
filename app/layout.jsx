@@ -10,7 +10,7 @@ import { VisibilityProvider } from "./context/VisibilityContext";
 export const metadata = {
   metadataBase: new URL("https://www.aidigital.biz"),
   icons: {
-    icon: "/Logo.png",
+    icon: "/Bizzmaker.png",
   },
   title: "BizzMaker | Neural Growth Marketing",
   description:
@@ -36,9 +36,9 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.aidigital.biz/Logo.png",
-        width: 1600,
-        height: 900,
+        url: "https://www.aidigital.biz/Bizzmaker.png",
+        width: 2172,
+        height: 724,
         alt: "BizzMaker Logo",
       },
     ],
@@ -48,7 +48,7 @@ export const metadata = {
     title: "BizzMaker | Neural Growth Marketing",
     description:
       "AI-powered digital marketing for SEO, performance campaigns, social growth, design, and analytics.",
-    images: ["https://www.aidigital.biz/Logo.png"],
+    images: ["https://www.aidigital.biz/Bizzmaker.png"],
   },
   verification: {
     google: "google8aec74b2f55ad942",
@@ -86,7 +86,7 @@ export default function RootLayout({ children }) {
               "@type": "Organization",
               name: "BizzMaker",
               url: "https://www.aidigital.biz",
-              logo: "https://www.aidigital.biz/Logo.png",
+              logo: "https://www.aidigital.biz/Bizzmaker.png",
               description:
                 "AI-powered digital marketing for SEO, performance campaigns, social growth, design, and analytics.",
               telephone: "+919096090701",

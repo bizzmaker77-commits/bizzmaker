@@ -174,10 +174,6 @@ export default function PortfolioShowcase({
       const headerOffset = 110;
       const y = catEl.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: y, behavior: "smooth" });
-      catEl.classList.add("categories-highlight-pulse");
-      setTimeout(() => {
-        catEl.classList.remove("categories-highlight-pulse");
-      }, 2000);
     }
   };
 

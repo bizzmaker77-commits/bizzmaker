@@ -86,7 +86,7 @@ export default async function BlogSlugLayout({ children, params }) {
       name: "BizzMaker",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.aidigital.biz/Logo.png"
+        url: "https://www.aidigital.biz/Bizzmaker.png"
       }
     }
   };
