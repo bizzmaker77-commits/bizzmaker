@@ -178,7 +178,7 @@ export default function ContactForm() {
         >
           <option value="" disabled>Service of interest</option>
           <option value="Google Ads Management (₹7,500)">Google Ads Management (₹7,500)</option>
-          <option value="Meta Ads (₹3,000)">Meta Ads - FB & Instagram (₹3,000)</option>
+          <option value="Meta Ads (₹3,500)">Meta Ads - FB & Instagram (₹3,500)</option>
           <option value="Performance Marketing - Meta (₹5,000)">Performance Marketing - Meta (₹5,000)</option>
           <option value="Performance Marketing - Google (₹10,000)">Performance Marketing - Google (₹10,000)</option>
           <option value="Reel Shoot (Starting ₹6,000)">Reel Shoot (Starting ₹6,000)</option>

@@ -30,10 +30,10 @@
           "scope": "Meta Ads",
           "ticketRange": "Paid Social",
           "category": "meta_ads",
-          "price": 3000,
-          "priceDisplay": "3,000",
+          "price": 3500,
+          "priceDisplay": "3,500",
           "period": "Per Month",
-          "monthlyEffective": "₹3,000 Effective per Month",
+          "monthlyEffective": "₹3,500 Effective per Month",
           "subtitle": "Laser-Targeted Instagram & Facebook Paid Ads & Retargeting Funnels",
           "icon": "share",
           "popular": false
@@ -154,7 +154,7 @@
       "pillars": [
         {
           "title": "Google & Meta Ads Management",
-          "desc": "High-intent Google Search (₹7,500) and laser-targeted Meta Ads (₹3,000) built for scalable lead generation.",
+          "desc": "High-intent Google Search (₹7,500) and laser-targeted Meta Ads (₹3,500) built for scalable lead generation.",
           "icon": "ads_click"
         },
         {
@@ -182,7 +182,7 @@
           },
           {
             "title": "Meta Ads & Retargeting Funnels",
-            "desc": "Laser audience segmentation, creative visual testing & lead generation on Facebook & Instagram (₹3,000/mo).",
+            "desc": "Laser audience segmentation, creative visual testing & lead generation on Facebook & Instagram (₹3,500/mo).",
             "icon": "share"
           },
           {
@@ -220,7 +220,7 @@
       "faqs": [
         {
           "question": "Which plan is best for getting immediate customer inquiries?",
-          "answer": "For immediate high-intent leads, our Google Ads Management (₹7,500/mo) and Meta Ads (₹3,000/mo) or Performance Marketing (Meta ₹5,000 / Google ₹10,000) deliver measurable customer inquiries within days."
+          "answer": "For immediate high-intent leads, our Google Ads Management (₹7,500/mo) and Meta Ads (₹3,500/mo) or Performance Marketing (Meta ₹5,000 / Google ₹10,000) deliver measurable customer inquiries within days."
         },
         {
           "question": "What is included in the Reel Shoot (Starting ₹6,000)?",

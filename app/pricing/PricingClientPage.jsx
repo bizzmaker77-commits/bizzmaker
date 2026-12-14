@@ -37,10 +37,10 @@ const defaultCpTiers = [
     scope: "Meta Ads",
     ticketRange: "Paid Social",
     category: "meta_ads",
-    price: 3000,
-    priceDisplay: "3,000",
+    price: 3500,
+    priceDisplay: "3,500",
     period: "Per Month",
-    monthlyEffective: "₹3,000 Effective per Month",
+    monthlyEffective: "₹3,500 Effective per Month",
     subtitle: "Laser-Targeted Instagram & Facebook Paid Ads & Retargeting Funnels",
     icon: "share",
     popular: false,
@@ -204,7 +204,7 @@ const defaultCpTiers = [
 const defaultPillars = [
   {
     title: "Google & Meta Ads Management",
-    desc: "High-intent Google Search (₹7,500) and laser-targeted Meta Ads (₹3,000) built for scalable lead generation.",
+    desc: "High-intent Google Search (₹7,500) and laser-targeted Meta Ads (₹3,500) built for scalable lead generation.",
     icon: "ads_click"
   },
   {
@@ -226,7 +226,7 @@ const defaultPillars = [
 
 const defaultDeliverables = [
   { title: "Google Ads & PPC Campaigns", desc: "High-intent keyword targeting, negative keyword filtering, conversion tracking & monthly ROAS scaling (₹7,500/mo).", icon: "ads_click" },
-  { title: "Meta Ads & Retargeting Funnels", desc: "Laser audience segmentation, creative visual testing & lead generation on Facebook & Instagram (₹3,000/mo).", icon: "share" },
+  { title: "Meta Ads & Retargeting Funnels", desc: "Laser audience segmentation, creative visual testing & lead generation on Facebook & Instagram (₹3,500/mo).", icon: "share" },
   { title: "Data-Driven Performance Marketing", desc: "Advanced full-funnel CAC reduction and conversion scaling on Meta (₹5,000) & Google (₹10,000).", icon: "trending_up" },
   { title: "Professional Reel Shoots & Video Content", desc: "On-location shoots with scripted concepts, studio lighting & 4K editing (Starts at ₹6,000).", icon: "videocam" },
   { title: "AI Promotional Videos & Teasers", desc: "AI-generated short video reels with realistic voiceovers, dynamic visuals & captions (Starts at ₹599).", icon: "movie" },
@@ -238,7 +238,7 @@ const defaultDeliverables = [
 const defaultFaqs = [
   {
     question: "Which plan is best for getting immediate customer inquiries?",
-    answer: "For immediate high-intent leads, our Google Ads Management (₹7,500/mo) and Meta Ads (₹3,000/mo) or Performance Marketing (Meta ₹5,000 / Google ₹10,000) deliver measurable customer inquiries within days."
+    answer: "For immediate high-intent leads, our Google Ads Management (₹7,500/mo) and Meta Ads (₹3,500/mo) or Performance Marketing (Meta ₹5,000 / Google ₹10,000) deliver measurable customer inquiries within days."
   },
   {
     question: "What is included in the Reel Shoot (Starting ₹6,000)?",
