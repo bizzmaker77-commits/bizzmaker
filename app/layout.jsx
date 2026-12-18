@@ -37,8 +37,8 @@ export const metadata = {
     images: [
       {
         url: "https://www.aidigital.biz/Bizzmaker.png",
-        width: 2172,
-        height: 724,
+        width: 2170,
+        height: 725,
         alt: "BizzMaker Logo",
       },
     ],
